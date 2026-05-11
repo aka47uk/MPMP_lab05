@@ -4,13 +4,14 @@ from kanren import run, var, membero, lall
 def right_of(a, b, servers):
     return membero((b, a), list(zip(servers, servers[1:])))
 
-# Змінні трьох серверів
-s1, s2, s3 = var(), var(), var()
-servers = (s1, s2, s3)
+# Змінні чотирьох серверів
+s1, s2, s3, s4 = var(), var(), var(), var()
+servers = (s1, s2, s3, s4)
 
 # Описуємо правила
 rules = lall(
     # Структура сервера: (Назва, ОС, Рівень_захисту)
+    (membero, (var(), var(), var()), servers),
     (membero, (var(), var(), var()), servers),
     (membero, (var(), var(), var()), servers),
     (membero, (var(), var(), var()), servers),
@@ -31,8 +32,13 @@ rules = lall(
     (membero, ('DB', var(), 'Low'), servers),
 
     # 6. Web-сервер має середній рівень захисту
-    (membero, ('Web', var(), 'Medium'), servers)
+    (membero, ('Web', var(), 'Medium'), servers),
     
+    # 7. Сервер Proxy, який працює на Debian
+    (membero, ('Proxy', 'Debian', var()), servers),
+
+    # 8. Рівень захисту найвищий
+    (membero, (var(), var(), 'Very high'), servers)
 )
 
 # Питання: Яка ОС на Web-сервері?
